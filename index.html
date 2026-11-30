@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Fotoğraflıyoruz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d9531e">
+<meta name="apple-mobile-web-app-title" content="Fotoğraflıyoruz">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1d1d1b;--mut:#6b6b66;--ac:#d9531e;--acx:#fff;--bd:#e4e0d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#201f1d;--tx:#f2efe8;--mut:#a09d94;--ac:#ff7a45;--acx:#141413;--bd:#34322e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--card:#201f1d;--tx:#f2efe8;--mut:#a09d94;--ac:#ff7a45;--acx:#141413;--bd:#34322e;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:640px;margin:auto;padding:0 14px 80px}
+header{display:flex;align-items:center;gap:8px;padding:14px 0;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+h1{font-size:20px;margin:0;flex:1}h2{font-size:17px;margin:18px 0 8px}
+button,input,textarea,select{font:inherit;color:var(--tx)}
+.b{background:var(--ac);color:var(--acx);border:0;border-radius:12px;padding:10px 16px;font-weight:600;cursor:pointer;min-height:44px}
+.g{background:transparent;color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;cursor:pointer;min-height:40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut);font-size:14px}
+.badges{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.bd{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--card);border:2px dashed var(--bd);filter:grayscale(1);opacity:.5}
+.bd.on{filter:none;opacity:1;border:2px solid var(--ac)}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.tabs{display:flex;gap:6px}.tabs .g.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.ov.on{display:flex}
+.md{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+iframe{width:100%;height:220px;border:1px solid var(--bd);border-radius:12px;background:var(--card)}
+input[type=text],textarea{width:100%;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;margin:4px 0}
+label.c{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0}
+label.c input{margin-top:4px;width:18px;height:18px}
+.ph{display:flex;gap:6px;flex-wrap:wrap}.ph img{width:96px;height:96px;object-fit:cover;border-radius:10px}
+.tag{font-size:12px;background:var(--bd);border-radius:8px;padding:2px 8px}
+.fi{border-top:1px solid var(--bd);padding:8px 0}
+</style>
+</head>
+<body>
+<header><h1>📷 Fotoğraflıyoruz</h1><button class="g" id="lg">EN</button><button class="g" id="th">🌓</button></header>
+<div class="tabs"><button class="g on" data-t="tasks"></button><button class="g" data-t="feed"></button><button class="g" data-t="set"></button></div>
+<main id="m"></main>
+<div class="ov" id="ov"><div class="md" id="md"></div></div>
+<script>
+const P=[
+{id:'priene',ic:'🏛️',lat:37.6597,lon:27.2975,n:['Priene Antik Kenti','Priene Ancient City'],
+pre:['Buraya söke minibüsleri ile gidilebilir. Burada pan tekniği ile kalıntılar arasında gezinen insanlar fotoğraflanabilir.','Minibuses from Söke go there. Here you can use the panning technique to photograph people walking among the ruins.'],
+nx:'miletos',nt:['Pan tekniği: Deklanşör hızını 1/30 sn civarına düşür ve hareket eden objeyi kadrajda takip ederek çek. Konu net, arka plan çizgi çizgi akar.','Panning: set the shutter to about 1/30 s and follow the moving subject while shooting. The subject stays sharp while the background streaks.']},
+{id:'miletos',ic:'🏺',lat:37.5300,lon:27.2783,n:['Milet Antik Kenti','Miletus Ancient City'],
+pre:['Buraya didim minibüsleri ile gidilebilir. Burada üçler kuralı uygulanarak kalıntılar fotoğraflanabilir.','Minibuses from Didim go there. Here you can apply the rule of thirds to photograph the ruins.'],
+nx:'tralleis',nt:['Üçler kuralı: Kadrajı 3×3 ızgaraya böl; ana objeyi çizgilerin kesişim noktalarına yerleştir. Kompozisyon dengeli ve dinamik olur.','Rule of thirds: divide the frame into a 3×3 grid and place the subject on the intersections for a balanced, dynamic composition.']},
+{id:'tralleis',ic:'🏟️',lat:37.8447,lon:27.8333,n:['Tralleis Antik Kenti','Tralleis Ancient City'],
+pre:['Buraya yürüyerek ulaşım sağlanabilir. Burada uzun pozlama tekniği uygulanarak antik caddede yürüyen insanlar fotoğraflanabilir.','You can reach it on foot. Here you can use long exposure to photograph people walking along the ancient street.'],
+nx:'latmos',nt:['Uzun pozlama: Tripod kullan, ISO’yu düşük tut ve ND filtre ile pozlamayı uzat. Hareket eden insanlar yumuşak izler bırakır.','Long exposure: use a tripod, keep ISO low and extend exposure with an ND filter. Moving people become soft trails.']},
+{id:'latmos',ic:'⛰️',lat:37.5100,lon:27.5200,n:['Latmos Dağı','Latmos Mountain'],
+pre:['Buraya tek ulaşım seçeneği kendi araçlarınız. Bağarcık köyünden sola dönerek 3 km ilerleyip varış noktasına ulaşılır. Burada uzun pozlama tekniği ile gece yıldızlar fotoğraflanabilir.','The only way is your own vehicle. Turn left at Bağarcık village and drive 3 km to arrive. Here you can use long exposure to photograph the stars at night.'],
+nx:'egrikavak',nt:['Yıldız fotoğrafı: Geniş açı, f/2.8, ISO 1600–3200 ve 15–20 sn poz dene. “500 kuralı” yıldız izi oluşmadan azami süreyi verir.','Astro: try a wide lens, f/2.8, ISO 1600–3200 and 15–20 s. The “500 rule” gives the max time before star trails appear.']},
+{id:'egrikavak',ic:'🍂',lat:37.9511,lon:28.0011,n:['Eğrikavak Yaylası','Eğrikavak Plateau'],
+pre:['Buraya kendi aracınız ile gidilebilirsiniz. Burada mevsimin renkleri fotoğraflanabilir.','You can go there with your own vehicle. Here you can photograph the colors of the season.'],
+nx:null,nt:['Mevsim renkleri: Altın saatte (gün doğumu/batımı) çek, polarize filtre ile doygunluğu artır.','Seasonal colors: shoot at golden hour and add a polarizing filter to boost saturation.']}];
+const L={tr:{tasks:'Görevler',feed:'Paylaşılanlar',set:'Ayarlar',prog:'İlerleme',lvl:'Seviye',max:'En yüksek seviye: Usta Fotoğrafçı 🏆',lv:['Çaylak','Meraklı','Gezgin','Kaşif','Usta'],done:'Tamamlandı ✓',open:'Görevi aç',how:'Nasıl gidilir & çekim önerisi',map:'Haritada aç',start:'Göreve başla',close:'Kapat',add:'Fotoğraf ekle',ph:'Fotoğraflar',tp:'Öneriler',tip:'Öneri ekle',name:'Kullanıcı adı',anon:'Anonim paylaş',showN:'Kullanıcı adım görünsün',shP:'Bu fotoğraf diğer kullanıcılarla paylaşılsın',shT:'Bu öneri diğer kullanıcılarla paylaşılsın',tx:'Önerin (en iyi ışık açısı, teknik…)',save:'Kaydet',lim:'Bu görev için hak doldu.',pick:'Fotoğraf seç',need:'Lütfen bir fotoğraf seçin.',nm:'Kullanıcı adı gerekli.',nxt:'Sıradaki görev',tn:'Çekim tekniği notu',go:'Göreve git',all:'Tüm adımları başarıyla gerçekleştirdiniz.',nof:'Henüz paylaşılan içerik yok.',anonN:'Anonim',ret:'Verilerim 30 gün sonra kalıcı olarak silinsin',retD:'Onaylarsan bu cihazdaki kayıtlar 30 gün sonra tamamen silinir.',left:'Silinmeye kalan gün:',clr:'Tüm verilerimi şimdi sil',demo:'Demo: paylaşılanlar şimdilik yalnızca bu cihazda görünür; sunucu bağlandığında herkese açılır.',cnt:'hak'},
+en:{tasks:'Missions',feed:'Shared',set:'Settings',prog:'Progress',lvl:'Level',max:'Top level: Master Photographer 🏆',lv:['Rookie','Curious','Wanderer','Explorer','Master'],done:'Completed ✓',open:'Open mission',how:'How to get there & shooting tips',map:'Open in maps',start:'Start mission',close:'Close',add:'Add photo',ph:'Photos',tp:'Tips',tip:'Add tip',name:'Username',anon:'Share anonymously',showN:'Show my username',shP:'Share this photo with other users',shT:'Share this tip with other users',tx:'Your tip (best light angle, technique…)',save:'Save',lim:'Limit reached for this mission.',pick:'Choose photo',need:'Please choose a photo.',nm:'Username is required.',nxt:'Next mission',tn:'Technique note',go:'Go to mission',all:'You have successfully completed all steps.',nof:'Nothing shared yet.',anonN:'Anonymous',ret:'Permanently delete my data after 30 days',retD:'If enabled, records on this device are fully deleted after 30 days.',left:'Days until deletion:',clr:'Delete all my data now',demo:'Demo: shared items are visible on this device only for now; they go public once a server is connected.',cnt:'left'}};
+let lang='tr',tab='tasks',S={user:'',t:{},exp:null};
+const K='fotograflıyoruz_v1',$=s=>document.querySelector(s),t=k=>L[lang][k];
+try{const r=JSON.parse(localStorage.getItem(K)||'null');if(r){if(r.exp&&r.exp<Date.now()){localStorage.removeItem(K)}else{S=r;lang=r.lang||lang;if(r.theme)document.documentElement.dataset.theme=r.theme}}}catch(e){}
+function sv(){try{S.lang=lang;S.theme=document.documentElement.dataset.theme||'';localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Storage full')}}
+const tk=id=>S.t[id]||(S.t[id]={ph:[],tp:[]});
+const cnt=()=>P.filter(p=>tk(p.id).ph.length).length;
+const i=()=>lang==='tr'?0:1,esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function nav(){document.querySelectorAll('.tabs .g').forEach(b=>{b.textContent=t(b.dataset.t);b.classList.toggle('on',b.dataset.t===tab)});$('#lg').textContent=lang==='tr'?'EN':'TR';document.documentElement.lang=lang}
+function mo(h){$('#md').innerHTML=h;$('#ov').classList.add('on')}
+function cl(){$('#ov').classList.remove('on')}
+$('#ov').onclick=e=>{if(e.target.id==='ov')cl()};
+function render(){nav();const m=$('#m');
+if(tab==='tasks'){const c=cnt();let h=`<div class="card"><div class="row"><b>${t('prog')}: ${c}/5</b><span class="tag">${t('lvl')} ${c}: ${t('lv')[Math.max(0,c-1)]||t('lv')[0]}</span></div><div class="badges">${P.map(p=>`<div class="bd ${tk(p.id).ph.length?'on':''}">${p.ic}</div>`).join('')}</div><div class="bar"><i style="width:${c*20}%"></i></div>${c===5?`<p>${t('max')}</p>`:''}</div>`;
+h+=P.map(p=>{const d=tk(p.id).ph.length;return `<div class="card"><div class="row"><span style="font-size:28px">${p.ic}</span><b style="flex:1">${p.n[i()]}</b>${d?`<span class="tag">${t('done')}</span>`:''}</div><div class="row" style="margin-top:8px"><button class="b" onclick="info('${p.id}')">${t('open')}</button></div></div>`}).join('');m.innerHTML=h}
+else if(tab==='feed'){let a=[];P.forEach(p=>{const x=tk(p.id);x.ph.forEach(o=>o.sh&&a.push({p,o,k:'ph'}));x.tp.forEach(o=>o.sh&&a.push({p,o,k:'tp'}))});
+m.innerHTML=`<p class="mut">${t('demo')}</p>`+(a.length?a.map(({p,o,k})=>`<div class="card"><b>${p.ic} ${p.n[i()]}</b> <span class="mut">· ${o.show&&o.n?esc(o.n):t('anonN')}</span>${k==='ph'?`<div class="ph" style="margin-top:6px"><img src="${o.d}"></div>`:`<p>💡 ${esc(o.x)}</p>`}</div>`).join(''):`<p class="mut">${t('nof')}</p>`)}
+else{const dl=S.exp?Math.ceil((S.exp-Date.now())/864e5):0;m.innerHTML=`<div class="card"><label class="c"><input type="checkbox" id="rt" ${S.exp?'checked':''}><span><b>${t('ret')}</b><br><span class="mut">${t('retD')}${S.exp?` ${t('left')} ${dl}`:''}</span></span></label></div><button class="g" id="clr">${t('clr')}</button>`;
+$('#rt').onchange=e=>{S.exp=e.target.checked?Date.now()+30*864e5:null;sv();render()};
+$('#clr').onclick=()=>{try{localStorage.removeItem(K)}catch(e){}S={user:'',t:{},exp:null};render()}}}
+function loc(p){const b=.02,q=`${p.lon-b},${p.lat-b},${p.lon+b},${p.lat+b}`;return `<iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${q}&layer=mapnik&marker=${p.lat},${p.lon}"></iframe><p class="row"><a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener" class="g" style="text-decoration:none">📍 ${t('map')}</a></p>`}
+function info(id){const p=P.find(x=>x.id===id);mo(`<h2>${p.ic} ${p.n[i()]}</h2>${loc(p)}<div class="card"><b>${t('how')}</b><p>${p.pre[i()]}</p></div><div class="row"><button class="b" onclick="task('${id}')">${t('start')}</button><button class="g" onclick="cl()">${t('close')}</button></div>`)}
+function task(id){const p=P.find(x=>x.id===id),x=tk(id);
+mo(`<h2>${p.ic} ${p.n[i()]}</h2>
+<div class="card"><b>${t('ph')} (${x.ph.length}/3)</b><div class="ph">${x.ph.map(o=>`<img src="${o.d}">`).join('')}</div>
+${x.ph.length<3?`<form id="fp" onsubmit="return false"><input type="file" accept="image/*" id="ff" style="margin:8px 0"><input type="text" id="fn" placeholder="${t('name')}" value="${esc(S.user||'')}" maxlength="30">
+<label class="c"><input type="checkbox" id="fs1"><span>${t('showN')}</span></label><label class="c"><input type="checkbox" id="fs2"><span>${t('shP')}</span></label>
+<button class="b" id="bp">${t('add')}</button><div class="mut" id="er"></div></form>`:`<p class="mut">${t('lim')}</p>`}</div>
+<div class="card"><b>${t('tp')} (${x.tp.length}/2)</b>${x.tp.map(o=>`<div class="fi">💡 ${esc(o.x)}</div>`).join('')}
+${x.tp.length<2?`<form onsubmit="return false"><textarea id="tt" rows="3" maxlength="300" placeholder="${t('tx')}"></textarea><input type="text" id="tn" placeholder="${t('name')}" value="${esc(S.user||'')}" maxlength="30">
+<label class="c"><input type="checkbox" id="ts1"><span>${t('showN')}</span></label><label class="c"><input type="checkbox" id="ts2"><span>${t('shT')}</span></label>
+<button class="b" id="bt">${t('tip')}</button><div class="mut" id="er2"></div></form>`:`<p class="mut">${t('lim')}</p>`}</div>
+<button class="g" onclick="cl();render()">${t('close')}</button>`);
+const bp=$('#bp');if(bp)bp.onclick=async()=>{const f=$('#ff').files[0],n=$('#fn').value.trim();
+if(!f){$('#er').textContent=t('need');return}if(!n){$('#er').textContent=t('nm');return}
+const d=await shrink(f);S.user=n;const first=!x.ph.length;x.ph.push({d,n,show:$('#fs1').checked,sh:$('#fs2').checked});sv();first?after(p):task(id)};
+const bt=$('#bt');if(bt)bt.onclick=()=>{const v=$('#tt').value.trim(),n=$('#tn').value.trim();if(!v)return;if(!n){$('#er2').textContent=t('nm');return}
+S.user=n;x.tp.push({x:v,n,show:$('#ts1').checked,sh:$('#ts2').checked});sv();task(id)}}
+function shrink(f){return new Promise(r=>{const im=new Image,u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.7))};im.src=u})}
+function after(p){const n=P.find(x=>x.id===p.nx);render();
+mo(`<h2>🎉 ${p.ic} ${t('done')}</h2><div class="card"><b>💡 ${t('tn')}</b><p>${p.nt[i()]}</p></div>${n?`<div class="card"><b>${t('nxt')}: ${n.ic} ${n.n[i()]}</b><div class="row" style="margin-top:8px"><button class="b" onclick="info('${n.id}')">${t('go')}</button></div></div>`:`<div class="card"><b>🏆 ${t('all')}</b></div>`}<button class="g" onclick="cl();render()">${t('close')}</button>`)}
+document.querySelectorAll('.tabs .g').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+$('#lg').onclick=()=>{lang=lang==='tr'?'en':'tr';sv();render()};
+$('#th').onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=dk?'light':'dark';sv()};
+render();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

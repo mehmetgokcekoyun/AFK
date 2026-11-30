@@ -1,0 +1,9 @@
+FOTOĞRAFLIYORUZ - PWA YAYINLAMA (GitHub Pages)
+1) github.com'da ücretsiz hesap aç, yeni bir "public" depo oluştur (ör. fotograflıyoruz).
+2) "Add file > Upload files" ile bu klasördeki TÜM dosyaları yükle:
+   index.html, manifest.webmanifest, sw.js ve icons klasörü. "Commit" de.
+3) Settings > Pages > Source: "Deploy from a branch", Branch: main, / (root) > Save.
+4) 1-2 dk sonra adresin: https://KULLANICIADIN.github.io/DEPO-ADI/
+5) Android: adresi Chrome'da aç > ⋮ > "Uygulamayı yükle" / "Ana ekrana ekle".
+   iPhone: Safari'de aç > Paylaş > "Ana Ekrana Ekle".
+Not: Dosyayı güncellersen sw.js içindeki sürümü (fotograflıyoruz-v1 -> v2) değiştir.
