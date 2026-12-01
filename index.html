@@ -40,10 +40,11 @@ label.c input{margin-top:4px;width:18px;height:18px}
 .ph{display:flex;gap:6px;flex-wrap:wrap}.ph img{width:96px;height:96px;object-fit:cover;border-radius:10px}
 .tag{font-size:12px;background:var(--bd);border-radius:8px;padding:2px 8px}
 .fi{border-top:1px solid var(--bd);padding:8px 0}
+.pv{fill:var(--card);stroke:var(--mut);stroke-width:2;stroke-linejoin:round}.mk{fill:var(--card);stroke:var(--ac);stroke-width:3}.on .mk{fill:var(--ac)}.mt{fill:var(--tx);font:700 13px system-ui;text-anchor:middle;dominant-baseline:central}.on .mt{fill:var(--acx)}.ml{fill:var(--tx);font:600 12px system-ui;paint-order:stroke;stroke:var(--card);stroke-width:3px}.mp{font:11px system-ui;fill:var(--mut)}
 </style>
 </head>
 <body>
-<header><h1>📷 Fotoğraflıyoruz</h1><button class="g" id="lg">EN</button><button class="g" id="th">🌓</button></header>
+<header><img src="icon-192.png" alt="" width="36" height="36" style="border-radius:50%"><h1>Fotoğraflıyoruz</h1><button class="g" id="lg">EN</button><button class="g" id="th">🌓</button></header>
 <div class="tabs"><button class="g on" data-t="tasks"></button><button class="g" data-t="feed"></button><button class="g" data-t="set"></button></div>
 <main id="m"></main>
 <div class="ov" id="ov"><div class="md" id="md"></div></div>
@@ -77,8 +78,11 @@ function nav(){document.querySelectorAll('.tabs .g').forEach(b=>{b.textContent=t
 function mo(h){$('#md').innerHTML=h;$('#ov').classList.add('on')}
 function cl(){$('#ov').classList.remove('on')}
 $('#ov').onclick=e=>{if(e.target.id==='ov')cl()};
+const MAP={"d": "M562.9,51.1L579.1,71.6L556.1,100.6L547.4,124.6L572.9,155.0L581.8,182.2L540.3,217.0L502.3,213.0L490.2,220.2L483.2,228.1L485.1,238.2L499.3,263.5L456.3,256.1L406.2,222.0L384.0,231.4L362.8,264.7L283.2,271.4L227.1,256.1L169.3,226.7L150.9,252.9L141.9,287.1L128.0,293.2L125.3,303.6L116.1,301.2L116.5,314.8L102.9,309.7L93.4,317.5L74.7,310.6L82.7,295.9L80.0,293.5L86.5,290.9L82.8,285.5L85.6,265.5L84.8,259.6L71.8,264.9L78.1,258.9L75.6,242.6L74.2,258.4L71.3,261.5L74.7,237.7L67.6,241.3L65.1,222.6L69.9,231.5L68.5,232.6L69.6,236.9L82.5,220.6L54.5,205.3L18.0,194.6L26.5,182.8L47.0,186.5L86.1,171.2L97.3,146.5L97.6,135.1L87.9,126.2L89.7,118.2L96.3,116.0L96.9,106.1L123.7,106.4L149.9,96.9L165.7,86.3L174.6,71.7L233.6,70.5L250.3,75.5L294.8,66.9L299.3,58.1L303.8,62.5L339.3,53.8L392.6,57.8L492.0,23.0L527.2,22.8L534.1,27.3L531.6,35.4L562.9,51.1Z", "w": 600, "h": 340, "p": {"priene": [106.6, 194.3], "miletos": [100.8, 243.6], "tralleis": [267.6, 124.0], "latmos": [173.5, 227.2], "egrikavak": [318.1, 83.6]}};
+function mapSvg(){const o=['priene','miletos','tralleis','latmos','egrikavak'],N={priene:'Priene',miletos:'Milet',tralleis:'Tralleis',latmos:'Latmos',egrikavak:'Eğrikavak'};
+return `<svg viewBox="0 0 ${MAP.w} ${MAP.h}" width="100%" role="img" aria-label="Aydın"><path class="pv" d="${MAP.d}"/><text class="mp" x="${MAP.w-10}" y="${MAP.h-8}" text-anchor="end">AYDIN</text>`+o.map((id,k)=>{const [x,y]=MAP.p[id];return `<g class="${tk(id).ph.length?'on':''}" onclick="info('${id}')" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle class="mk" cx="${x}" cy="${y}" r="14"/><text class="mt" x="${x}" y="${y}">${tk(id).ph.length?'✓':k+1}</text><text class="ml" x="${x+19}" y="${y+4}">${N[id]}</text></g>`}).join('')+'</svg>'}
 function render(){nav();const m=$('#m');
-if(tab==='tasks'){const c=cnt();let h=`<div class="card"><div class="row"><b>${t('prog')}: ${c}/5</b><span class="tag">${t('lvl')} ${c}: ${t('lv')[Math.max(0,c-1)]||t('lv')[0]}</span></div><div class="badges">${P.map(p=>`<div class="bd ${tk(p.id).ph.length?'on':''}">${p.ic}</div>`).join('')}</div><div class="bar"><i style="width:${c*20}%"></i></div>${c===5?`<p>${t('max')}</p>`:''}</div>`;
+if(tab==='tasks'){const c=cnt();let h=`<div class="card" style="padding:8px">${mapSvg()}</div><div class="card"><div class="row"><b>${t('prog')}: ${c}/5</b><span class="tag">${t('lvl')} ${c}: ${t('lv')[Math.max(0,c-1)]||t('lv')[0]}</span></div><div class="badges">${P.map(p=>`<div class="bd ${tk(p.id).ph.length?'on':''}">${p.ic}</div>`).join('')}</div><div class="bar"><i style="width:${c*20}%"></i></div>${c===5?`<p>${t('max')}</p>`:''}</div>`;
 h+=P.map(p=>{const d=tk(p.id).ph.length;return `<div class="card"><div class="row"><span style="font-size:28px">${p.ic}</span><b style="flex:1">${p.n[i()]}</b>${d?`<span class="tag">${t('done')}</span>`:''}</div><div class="row" style="margin-top:8px"><button class="b" onclick="info('${p.id}')">${t('open')}</button></div></div>`}).join('');m.innerHTML=h}
 else if(tab==='feed'){let a=[];P.forEach(p=>{const x=tk(p.id);x.ph.forEach(o=>o.sh&&a.push({p,o,k:'ph'}));x.tp.forEach(o=>o.sh&&a.push({p,o,k:'tp'}))});
 m.innerHTML=`<p class="mut">${t('demo')}</p>`+(a.length?a.map(({p,o,k})=>`<div class="card"><b>${p.ic} ${p.n[i()]}</b> <span class="mut">· ${o.show&&o.n?esc(o.n):t('anonN')}</span>${k==='ph'?`<div class="ph" style="margin-top:6px"><img src="${o.d}"></div>`:`<p>💡 ${esc(o.x)}</p>`}</div>`).join(''):`<p class="mut">${t('nof')}</p>`)}
