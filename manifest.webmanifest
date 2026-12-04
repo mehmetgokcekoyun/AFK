@@ -1,7 +1,7 @@
 {
-  "name": "Fotoğraflıyoruz",
-  "short_name": "Fotoğraflıyoruz",
-  "description": "Fotoğraf Kulübü eğitim ve mini sosyal medya uygulaması",
+  "name": "AFK",
+  "short_name": "AFK",
+  "description": "AFK – Aydın Fotoğraf Kulübü eğitim ve mini sosyal medya uygulaması",
   "lang": "tr",
   "start_url": "./index.html",
   "scope": "./",

@@ -2,12 +2,14 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<title>Fotoğraflıyoruz</title>
+<title>AFK</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#d9531e">
-<meta name="apple-mobile-web-app-title" content="Fotoğraflıyoruz">
+<meta name="apple-mobile-web-app-title" content="AFK">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -41,14 +43,15 @@ label.c input{margin-top:4px;width:18px;height:18px}
 .tag{font-size:12px;background:var(--bd);border-radius:8px;padding:2px 8px}
 .fi{border-top:1px solid var(--bd);padding:8px 0}
 .pv{fill:var(--card);stroke:var(--mut);stroke-width:2;stroke-linejoin:round}.mk{fill:var(--card);stroke:var(--ac);stroke-width:3}.on .mk{fill:var(--ac)}.mt{fill:var(--tx);font:700 13px system-ui;text-anchor:middle;dominant-baseline:central}.on .mt{fill:var(--acx)}.ml{fill:var(--tx);font:600 12px system-ui;paint-order:stroke;stroke:var(--card);stroke-width:3px}.mp{font:11px system-ui;fill:var(--mut)}
+#lm{height:290px;border-radius:12px;position:relative;z-index:0}.lm{width:30px;height:30px;border-radius:50%;background:var(--card);border:3px solid var(--ac);display:grid;place-items:center;font:700 13px system-ui;color:var(--tx)}.lm.on{background:var(--ac);color:var(--acx)}.lkw{position:relative}.lkw svg{filter:grayscale(1);opacity:.4}.lk{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-weight:700;cursor:pointer;z-index:2;padding:20px}
 </style>
 </head>
 <body>
-<header><img src="icon-192.png" alt="" width="36" height="36" style="border-radius:50%"><h1>Fotoğraflıyoruz</h1><button class="g" id="fd" aria-label="Shared">🖼️</button><button class="g" id="st" aria-label="Settings">⚙️</button></header>
+<header><img src="icon-192.png" alt="" width="36" height="36" style="border-radius:50%"><h1>AFK</h1><button class="g" id="fd" aria-label="Shared">🖼️</button><button class="g" id="st" aria-label="Settings">⚙️</button></header>
 <main id="m"></main>
 <div class="ov" id="ov"><div class="md" id="md"></div></div>
 <script>
-const P=[
+const PI=[
 {id:'priene',ic:'🏛️',lat:37.6597,lon:27.2975,n:['Priene Antik Kenti','Priene Ancient City'],
 pre:['Buraya söke minibüsleri ile gidilebilir. Burada pan tekniği ile kalıntılar arasında gezinen insanlar fotoğraflanabilir.','Minibuses from Söke go there. Here you can use the panning technique to photograph people walking among the ruins.'],
 nx:'miletos',nt:['Pan tekniği: Deklanşör hızını 1/30 sn civarına düşür ve hareket eden objeyi kadrajda takip ederek çek. Konu net, arka plan çizgi çizgi akar.','Panning: set the shutter to about 1/30 s and follow the moving subject while shooting. The subject stays sharp while the background streaks.']},
@@ -64,10 +67,21 @@ nx:'egrikavak',nt:['Yıldız fotoğrafı: Geniş açı, f/2.8, ISO 1600–3200 v
 {id:'egrikavak',ic:'🍂',lat:37.9511,lon:28.0011,n:['Eğrikavak Yaylası','Eğrikavak Plateau'],
 pre:['Buraya kendi aracınız ile gidilebilirsiniz. Burada mevsimin renkleri fotoğraflanabilir.','You can go there with your own vehicle. Here you can photograph the colors of the season.'],
 nx:null,nt:['Mevsim renkleri: Altın saatte (gün doğumu/batımı) çek, polarize filtre ile doygunluğu artır.','Seasonal colors: shoot at golden hour and add a polarizing filter to boost saturation.']}];
-const L={tr:{tasks:'Görevler',hint:'Göreve başlamak için haritadaki bir konuma dokun.',feed:'Paylaşılanlar',set:'Ayarlar',langL:'Dil',themeL:'Tema',lightL:'☀️ Açık',darkL:'🌙 Koyu',prog:'İlerleme',lvl:'Seviye',max:'En yüksek seviye: Usta Fotoğrafçı 🏆',lv:['Çaylak','Meraklı','Gezgin','Kaşif','Usta'],done:'Tamamlandı ✓',open:'Görevi aç',how:'Nasıl gidilir & çekim önerisi',map:'Haritada aç',start:'Göreve başla',close:'Kapat',add:'Fotoğraf ekle',ph:'Fotoğraflar',tp:'Öneriler',tip:'Öneri ekle',name:'Kullanıcı adı',anon:'Anonim paylaş',showN:'Kullanıcı adım görünsün',shP:'Bu fotoğraf diğer kullanıcılarla paylaşılsın',shT:'Bu öneri diğer kullanıcılarla paylaşılsın',tx:'Önerin (en iyi ışık açısı, teknik…)',save:'Kaydet',lim:'Bu görev için hak doldu.',pick:'Fotoğraf seç',need:'Lütfen bir fotoğraf seçin.',nm:'Kullanıcı adı gerekli.',nxt:'Sıradaki görev',tn:'Çekim tekniği notu',go:'Göreve git',all:'Tüm adımları başarıyla gerçekleştirdiniz.',nof:'Henüz paylaşılan içerik yok.',anonN:'Anonim',ret:'Verilerim 30 gün sonra kalıcı olarak silinsin',retD:'Onaylarsan bu cihazdaki kayıtlar 30 gün sonra tamamen silinir.',left:'Silinmeye kalan gün:',clr:'Tüm verilerimi şimdi sil',demo:'Demo: paylaşılanlar şimdilik yalnızca bu cihazda görünür; sunucu bağlandığında herkese açılır.',cnt:'hak'},
-en:{tasks:'Missions',hint:'Tap a location on the map to start its mission.',feed:'Shared',set:'Settings',langL:'Language',themeL:'Theme',lightL:'☀️ Light',darkL:'🌙 Dark',prog:'Progress',lvl:'Level',max:'Top level: Master Photographer 🏆',lv:['Rookie','Curious','Wanderer','Explorer','Master'],done:'Completed ✓',open:'Open mission',how:'How to get there & shooting tips',map:'Open in maps',start:'Start mission',close:'Close',add:'Add photo',ph:'Photos',tp:'Tips',tip:'Add tip',name:'Username',anon:'Share anonymously',showN:'Show my username',shP:'Share this photo with other users',shT:'Share this tip with other users',tx:'Your tip (best light angle, technique…)',save:'Save',lim:'Limit reached for this mission.',pick:'Choose photo',need:'Please choose a photo.',nm:'Username is required.',nxt:'Next mission',tn:'Technique note',go:'Go to mission',all:'You have successfully completed all steps.',nof:'Nothing shared yet.',anonN:'Anonymous',ret:'Permanently delete my data after 30 days',retD:'If enabled, records on this device are fully deleted after 30 days.',left:'Days until deletion:',clr:'Delete all my data now',demo:'Demo: shared items are visible on this device only for now; they go public once a server is connected.',cnt:'left'}};
+const PM=[
+{id:'tekstil',m:'merkez',ic:'🌳',lat:37.8443,lon:27.8561,sn:'Tekstil Park',n:['Aydın Tekstil Park','Aydın Tekstil Park'],nx:'gar',
+g:['Parktaki günlük yaşamdan bir fotoğraf çek ve ekle.','Take and add a photo of everyday life in the park.'],
+d:['Günlük sokak yaşamını sahnelemeden, sabırla gözlemleyerek fotoğrafla; yürüyen, oturan ya da oynayan insanları saygılı bir mesafeden doğal hâlleriyle yakala.','Photograph everyday street life without staging it: observe patiently and capture people walking, sitting or playing in their natural moments, from a respectful distance.']},
+{id:'gar',m:'merkez',ic:'🚆',lat:37.8481,lon:27.8419,sn:'Tren Garı',n:['Aydın Tren Garı','Aydın Train Station'],nx:'camii',
+g:['Şehrin içinden geçen tren yolunda bir fotoğraf çek ve ekle.','Take and add a photo on the railway running through the city.'],
+d:['Toplu taşıma araçlarını çekerken raylar güçlü bir yönlendirme çizgisidir; gelen trenle yolcu hareketini kaydırma (pan) tekniğiyle yaklaşık 1/30 sn’de yakalayabilirsin, ama güvenlik için raylara girmeden peronun güvenli bölümünden çek.','When photographing public transport, rails make strong leading lines; use panning at about 1/30 s to capture an arriving train or moving passengers, and shoot from the safe part of the platform, never on the tracks.']},
+{id:'camii',m:'merkez',ic:'🕌',lat:37.8512,lon:27.8414,sn:'Eski-Yeni Camii',n:['Eski-Yeni Camii (Hasanefendi Mah.)','Eski-Yeni Mosque (Hasanefendi)'],nx:'priene',
+g:['Eski şehir yerleşimindeki Hasanefendi Mahallesi yapılarından birini fotoğrafla ve ekle.','Photograph one of the old buildings in the historic Hasanefendi neighbourhood and add it.'],
+d:['Eski yapıyı kadrajın tam ortasına değil üçler kuralının kesişim noktalarından birine yerleştir; kubbe ya da minareyi bir dikey çizgiye oturtup boşluğu gökyüzü veya avluyla dengelersen hem ilgi merkezi hem denge oluşur.','Place the old building on a thirds intersection rather than dead centre; line the dome or minaret up on a vertical line and balance the empty space with sky or courtyard for a clear focal point and balance.']}];
+const P=PM.concat(PI.map(x=>({...x,m:'il'})));
+const TX={tr:{tasks:'Görevler',hint:'Göreve başlamak için haritadaki bir konuma dokun.',feed:'Paylaşılanlar',set:'Ayarlar',m1:'1. Harita · Aydın Merkez',m2:'2. Harita · Aydın İl Haritası',lockM:'İl haritası kilitli. Önce Aydın Merkez haritasındaki 3 görevi tamamla.',lockT:'Merkez görevlerini bitirince açılır',unl:'🎉 Aydın İl Haritası açıldı!',off:'Harita çevrimdışı: yalnızca konumlar gösteriliyor.',langL:'Dil',themeL:'Tema',lightL:'☀️ Açık',darkL:'🌙 Koyu',prog:'İlerleme',lvl:'Seviye',max:'En yüksek seviye: Usta Fotoğrafçı 🏆',lv:['Çaylak','Meraklı','Gezgin','Kaşif','Usta'],done:'Tamamlandı ✓',open:'Görevi aç',how:'Nasıl gidilir & çekim önerisi',map:'Haritada aç',start:'Göreve başla',close:'Kapat',add:'Fotoğraf ekle',ph:'Fotoğraflar',tp:'Öneriler',tip:'Öneri ekle',name:'Kullanıcı adı',anon:'Anonim paylaş',showN:'Kullanıcı adım görünsün',shP:'Bu fotoğraf diğer kullanıcılarla paylaşılsın',shT:'Bu öneri diğer kullanıcılarla paylaşılsın',tx:'Önerin (en iyi ışık açısı, teknik…)',save:'Kaydet',lim:'Bu görev için hak doldu.',pick:'Fotoğraf seç',need:'Lütfen bir fotoğraf seçin.',nm:'Kullanıcı adı gerekli.',nxt:'Sıradaki görev',tn:'Çekim tekniği notu',go:'Göreve git',all:'Tüm adımları başarıyla gerçekleştirdiniz.',nof:'Henüz paylaşılan içerik yok.',anonN:'Anonim',ret:'Verilerim 30 gün sonra kalıcı olarak silinsin',retD:'Onaylarsan bu cihazdaki kayıtlar 30 gün sonra tamamen silinir.',left:'Silinmeye kalan gün:',clr:'Tüm verilerimi şimdi sil',demo:'Demo: paylaşılanlar şimdilik yalnızca bu cihazda görünür; sunucu bağlandığında herkese açılır.',cnt:'hak'},
+en:{tasks:'Missions',hint:'Tap a location on the map to start its mission.',feed:'Shared',set:'Settings',m1:'Map 1 · Aydın Center',m2:'Map 2 · Aydın Province',lockM:'The province map is locked. First complete the 3 missions on the Aydın Center map.',lockT:'Unlocks after the Center missions',unl:'🎉 The Aydın Province map is unlocked!',off:'Map offline: showing locations only.',langL:'Language',themeL:'Theme',lightL:'☀️ Light',darkL:'🌙 Dark',prog:'Progress',lvl:'Level',max:'Top level: Master Photographer 🏆',lv:['Rookie','Curious','Wanderer','Explorer','Master'],done:'Completed ✓',open:'Open mission',how:'How to get there & shooting tips',map:'Open in maps',start:'Start mission',close:'Close',add:'Add photo',ph:'Photos',tp:'Tips',tip:'Add tip',name:'Username',anon:'Share anonymously',showN:'Show my username',shP:'Share this photo with other users',shT:'Share this tip with other users',tx:'Your tip (best light angle, technique…)',save:'Save',lim:'Limit reached for this mission.',pick:'Choose photo',need:'Please choose a photo.',nm:'Username is required.',nxt:'Next mission',tn:'Technique note',go:'Go to mission',all:'You have successfully completed all steps.',nof:'Nothing shared yet.',anonN:'Anonymous',ret:'Permanently delete my data after 30 days',retD:'If enabled, records on this device are fully deleted after 30 days.',left:'Days until deletion:',clr:'Delete all my data now',demo:'Demo: shared items are visible on this device only for now; they go public once a server is connected.',cnt:'left'}};
 let lang='tr',tab='tasks',S={user:'',t:{},exp:null};
-const K='fotograflıyoruz_v1',$=s=>document.querySelector(s),t=k=>L[lang][k];
+const K='fotograflıyoruz_v1',$=s=>document.querySelector(s),t=k=>TX[lang][k];
 try{const r=JSON.parse(localStorage.getItem(K)||'null');if(r){if(r.exp&&r.exp<Date.now()){localStorage.removeItem(K)}else{S=r;lang=r.lang||lang;if(r.theme)document.documentElement.dataset.theme=r.theme}}}catch(e){}
 function sv(){try{S.lang=lang;S.theme=document.documentElement.dataset.theme||'';localStorage.setItem(K,JSON.stringify(S))}catch(e){alert('Storage full')}}
 const tk=id=>S.t[id]||(S.t[id]={ph:[],tp:[]});
@@ -80,7 +94,20 @@ const MAP={"d": "M562.9,51.1L579.1,71.6L556.1,100.6L547.4,124.6L572.9,155.0L581.
 function mapSvg(){const o=['priene','miletos','tralleis','latmos','egrikavak'],N={priene:'Priene',miletos:'Milet',tralleis:'Tralleis',latmos:'Latmos',egrikavak:'Eğrikavak'};
 return `<svg viewBox="0 0 ${MAP.w} ${MAP.h}" width="100%" role="img" aria-label="Aydın"><path class="pv" d="${MAP.d}"/><text class="mp" x="${MAP.w-10}" y="${MAP.h-8}" text-anchor="end">AYDIN</text>`+o.map((id,k)=>{const [x,y]=MAP.p[id];return `<g class="${tk(id).ph.length?'on':''}" onclick="info('${id}')" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle class="mk" cx="${x}" cy="${y}" r="14"/><text class="mt" x="${x}" y="${y}">${tk(id).ph.length?'✓':k+1}</text><text class="ml" x="${x+19}" y="${y+4}">${N[id]}</text></g>`}).join('')+'</svg>'}
 function nav(){document.documentElement.lang=lang}
-function render(){nav();const c=cnt();$('#m').innerHTML=`<div class="card" style="padding:8px">${mapSvg()}</div><div class="card"><div class="row"><b>${t('prog')}: ${c}/5</b><span class="tag">${t('lvl')} ${c}: ${t('lv')[Math.max(0,c-1)]||t('lv')[0]}</span></div><div class="badges">${P.map(p=>`<div class="bd ${tk(p.id).ph.length?'on':''}">${p.ic}</div>`).join('')}</div><div class="bar"><i style="width:${c*20}%"></i></div>${c===5?`<p>${t('max')}</p>`:''}</div>`}
+const cntM=()=>PM.filter(p=>tk(p.id).ph.length).length,cntI=()=>PI.filter(p=>tk(p.id).ph.length).length;
+function prog(k){const l=k==='m'?PM:PI,n=k==='m'?3:5,c=l.filter(p=>tk(p.id).ph.length).length;
+return `<div class="card"><div class="row"><b>${t('prog')}: ${c}/${n}</b>${k==='i'?`<span class="tag">${t('lvl')} ${c}: ${t('lv')[Math.max(0,c-1)]||t('lv')[0]}</span>`:''}</div><div class="badges">${l.map(p=>`<div class="bd ${tk(p.id).ph.length?'on':''}">${p.ic}</div>`).join('')}</div><div class="bar"><i style="width:${c/n*100}%"></i></div>${k==='i'&&c===5?`<p>${t('max')}</p>`:''}</div>`}
+function lockMsg(){mo(`<h2>🔒 ${t('m2')}</h2><div class="card"><p>${t('lockM')} (${cntM()}/3)</p></div><button class="g" onclick="cl()">${t('close')}</button>`)}
+function fbSvg(ps){const W=600,H=260,pd=50,c=Math.cos(.66),xs=ps.map(p=>p.lon*c),ys=ps.map(p=>-p.lat),x0=Math.min(...xs),y0=Math.min(...ys),s=Math.min((W-2*pd-120)/((Math.max(...xs)-x0)||1),(H-2*pd)/((Math.max(...ys)-y0)||1));
+return `<svg viewBox="0 0 ${W} ${H}" width="100%"><rect class="pv" x="4" y="4" width="${W-8}" height="${H-8}" rx="14"/>`+ps.map((p,k)=>{const x=(pd+(xs[k]-x0)*s).toFixed(1),y=(pd+(ys[k]-y0)*s).toFixed(1),d=tk(p.id).ph.length;return `<g class="${d?'on':''}" onclick="info('${p.id}')" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="26" fill="transparent"/><circle class="mk" cx="${x}" cy="${y}" r="14"/><text class="mt" x="${x}" y="${y}">${d?'✓':k+1}</text><text class="ml" x="${+x+19}" y="${+y+4}">${p.sn}</text></g>`}).join('')+`<text class="mp" x="12" y="${H-14}">${t('off')}</text></svg>`}
+let LM=null;
+function initMap(){const el=$('#lm');if(!el)return;if(LM){try{LM.remove()}catch(e){}LM=null}
+const ps=PM,Lf=window.L;if(!Lf||!Lf.map){el.style.height='auto';el.innerHTML=fbSvg(ps);return}
+LM=Lf.map(el,{scrollWheelZoom:false});Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(LM);
+ps.forEach((p,k)=>{const d=tk(p.id).ph.length;Lf.marker([p.lat,p.lon],{icon:Lf.divIcon({className:'lmw',html:`<div class="lm ${d?'on':''}">${d?'✓':k+1}</div>`,iconSize:[30,30],iconAnchor:[15,15]})}).addTo(LM).on('click',()=>info(p.id)).bindTooltip(p.sn,{permanent:true,direction:'right',offset:[16,0]})});
+LM.fitBounds(Lf.latLngBounds(ps.map(p=>[p.lat,p.lon])),{padding:[45,45],maxZoom:16})}
+function render(){nav();const lk=cntM()<3;
+$('#m').innerHTML=`<h2>${t('m1')}</h2><div class="card" style="padding:8px"><div id="lm"></div></div>${prog('m')}<h2>${t('m2')}</h2><div class="card lkw" style="padding:8px">${lk?`<div class="lk" onclick="lockMsg()">🔒 ${t('lockT')}<br>(${cntM()}/3)</div>`:''}${mapSvg()}</div>${lk?'':prog('i')}`;initMap()}
 function feed(){let a=[];P.forEach(p=>{const x=tk(p.id);x.ph.forEach(o=>o.sh&&a.push({p,o,k:'ph'}));x.tp.forEach(o=>o.sh&&a.push({p,o,k:'tp'}))});
 mo(`<h2>🖼️ ${t('feed')}</h2><p class="mut">${t('demo')}</p>`+(a.length?a.map(({p,o,k})=>`<div class="card"><b>${p.ic} ${p.n[i()]}</b> <span class="mut">· ${o.show&&o.n?esc(o.n):t('anonN')}</span>${k==='ph'?`<div class="ph" style="margin-top:6px"><img src="${o.d}"></div>`:`<p>💡 ${esc(o.x)}</p>`}</div>`).join(''):`<p class="mut">${t('nof')}</p>`)+`<button class="g" onclick="cl()">${t('close')}</button>`)}
 function sett(){const dl=S.exp?Math.ceil((S.exp-Date.now())/864e5):0,dk=(document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches);
@@ -93,17 +120,17 @@ const th=v=>{document.documentElement.dataset.theme=v;sv();sett()};$('#t1').oncl
 $('#rt').onchange=e=>{S.exp=e.target.checked?Date.now()+30*864e5:null;sv();sett()};
 $('#clr').onclick=()=>{try{localStorage.removeItem(K)}catch(e){}S={user:'',t:{},exp:null};cl();render()}}
 function loc(p){const b=.02,q=`${p.lon-b},${p.lat-b},${p.lon+b},${p.lat+b}`;return `<iframe loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=${q}&layer=mapnik&marker=${p.lat},${p.lon}"></iframe><p class="row"><a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener" class="g" style="text-decoration:none">📍 ${t('map')}</a></p>`}
-function info(id){const p=P.find(x=>x.id===id);mo(`<h2>${p.ic} ${p.n[i()]}</h2>${loc(p)}<div class="card"><b>${t('how')}</b><p>${p.pre[i()]}</p></div><div class="row"><button class="b" onclick="task('${id}')">${t('start')}</button><button class="g" onclick="cl()">${t('close')}</button></div>`)}
-function task(id){const p=P.find(x=>x.id===id),x=tk(id);
+function info(id){const p=P.find(x=>x.id===id);mo(`<h2>${p.ic} ${p.n[i()]}</h2>${loc(p)}${p.m==='merkez'?`<div class="card"><b>🎯 ${p.g[i()]}</b><p>💡 ${p.d[i()]}</p></div>`:`<div class="card"><b>${t('how')}</b><p>${p.pre[i()]}</p></div>`}<div class="row"><button class="b" onclick="task('${id}')">${t('start')}</button><button class="g" onclick="cl()">${t('close')}</button></div>`)}
+function task(id){const p=P.find(x=>x.id===id),x=tk(id),MX=p.m==='merkez'?1:3;
 mo(`<h2>${p.ic} ${p.n[i()]}</h2>
-<div class="card"><b>${t('ph')} (${x.ph.length}/3)</b><div class="ph">${x.ph.map(o=>`<img src="${o.d}">`).join('')}</div>
-${x.ph.length<3?`<form id="fp" onsubmit="return false"><input type="file" accept="image/*" id="ff" style="margin:8px 0"><input type="text" id="fn" placeholder="${t('name')}" value="${esc(S.user||'')}" maxlength="30">
+<div class="card"><b>${t('ph')} (${x.ph.length}/${MX})</b><div class="ph">${x.ph.map(o=>`<img src="${o.d}">`).join('')}</div>
+${x.ph.length<MX?`<form id="fp" onsubmit="return false"><input type="file" accept="image/*" id="ff" style="margin:8px 0"><input type="text" id="fn" placeholder="${t('name')}" value="${esc(S.user||'')}" maxlength="30">
 <label class="c"><input type="checkbox" id="fs1"><span>${t('showN')}</span></label><label class="c"><input type="checkbox" id="fs2"><span>${t('shP')}</span></label>
 <button class="b" id="bp">${t('add')}</button><div class="mut" id="er"></div></form>`:`<p class="mut">${t('lim')}</p>`}</div>
-<div class="card"><b>${t('tp')} (${x.tp.length}/2)</b>${x.tp.map(o=>`<div class="fi">💡 ${esc(o.x)}</div>`).join('')}
+${p.m==='merkez'?'':`<div class="card"><b>${t('tp')} (${x.tp.length}/2)</b>${x.tp.map(o=>`<div class="fi">💡 ${esc(o.x)}</div>`).join('')}
 ${x.tp.length<2?`<form onsubmit="return false"><textarea id="tt" rows="3" maxlength="300" placeholder="${t('tx')}"></textarea><input type="text" id="tn" placeholder="${t('name')}" value="${esc(S.user||'')}" maxlength="30">
 <label class="c"><input type="checkbox" id="ts1"><span>${t('showN')}</span></label><label class="c"><input type="checkbox" id="ts2"><span>${t('shT')}</span></label>
-<button class="b" id="bt">${t('tip')}</button><div class="mut" id="er2"></div></form>`:`<p class="mut">${t('lim')}</p>`}</div>
+<button class="b" id="bt">${t('tip')}</button><div class="mut" id="er2"></div></form>`:`<p class="mut">${t('lim')}</p>`}</div>`}
 <button class="g" onclick="cl();render()">${t('close')}</button>`);
 const bp=$('#bp');if(bp)bp.onclick=async()=>{const f=$('#ff').files[0],n=$('#fn').value.trim();
 if(!f){$('#er').textContent=t('need');return}if(!n){$('#er').textContent=t('nm');return}
@@ -112,7 +139,7 @@ const bt=$('#bt');if(bt)bt.onclick=()=>{const v=$('#tt').value.trim(),n=$('#tn')
 S.user=n;x.tp.push({x:v,n,show:$('#ts1').checked,sh:$('#ts2').checked});sv();task(id)}}
 function shrink(f){return new Promise(r=>{const im=new Image,u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.7))};im.src=u})}
 function after(p){const n=P.find(x=>x.id===p.nx);render();
-mo(`<h2>🎉 ${p.ic} ${t('done')}</h2><div class="card"><b>💡 ${t('tn')}</b><p>${p.nt[i()]}</p></div>${n?`<div class="card"><b>${t('nxt')}: ${n.ic} ${n.n[i()]}</b><div class="row" style="margin-top:8px"><button class="b" onclick="info('${n.id}')">${t('go')}</button></div></div>`:`<div class="card"><b>🏆 ${t('all')}</b></div>`}<button class="g" onclick="cl();render()">${t('close')}</button>`)}
+mo(`<h2>🎉 ${p.ic} ${t('done')}</h2>${p.nt?`<div class="card"><b>💡 ${t('tn')}</b><p>${p.nt[i()]}</p></div>`:''}${p.id==='camii'?`<div class="card"><b>${t('unl')}</b></div>`:''}${n?`<div class="card"><b>${t('nxt')}: ${n.ic} ${n.n[i()]}</b><div class="row" style="margin-top:8px"><button class="b" onclick="info('${n.id}')">${t('go')}</button></div></div>`:`<div class="card"><b>🏆 ${t('all')}</b></div>`}<button class="g" onclick="cl();render()">${t('close')}</button>`)}
 $('#fd').onclick=feed;$('#st').onclick=sett;
 render();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
